@@ -63,7 +63,23 @@ Intel Mac 将 RuntimeIdentifier 改为 `iossimulator-x64`。如果只想编译�
 
 使用免费 Apple ID 进行真机调试时，签名描述文件存在有效期和安装数量限制；有效期过后需要重新部署。
 
-## 5. Release、TestFlight 与 App Store
+## 5. 使用 GitHub Actions 构建未签名 IPA
+
+仓库中的 `.github/workflows/ios-unsigned-ipa.yml` 提供手动触发的云端构建。它使用 GitHub 托管的 macOS 机器编译 `ios-arm64` 版本，不需要 Apple 开发者账号、证书或描述文件。
+
+> 该工作流生成的是**未签名 IPA**，不能直接安装到普通 iPhone，也不能上传 TestFlight / App Store。它适用于验证 iOS 编译结果，或交给后续签名、重签名流程处理。
+
+使用步骤：
+
+1. 先把工作流文件及要构建的代码提交并推送到 GitHub。工作流只构建 GitHub 上的提交，不会读取本机未提交的文件。
+2. 在 GitHub 仓库打开 **Actions**，左侧选择 **iOS unsigned IPA**。
+3. 点击 **Run workflow**，选择要构建的分支并再次确认。
+4. 构建完成后，在运行页面的 **Artifacts** 中下载 `Gomoku-unsigned-<运行编号>`。
+5. 解压下载的 ZIP，可得到 `Gomoku-unsigned.ipa` 和对应的 `.sha256` 校验文件。
+
+`workflow_dispatch` 手动触发入口通常只有在工作流文件进入默认分支后才会显示。若仓库为私有仓库，macOS 构建消耗的 Actions 分钟数以 GitHub 当前计费规则为准。
+
+## 6. Release、TestFlight 与 App Store
 
 正式发布前：
 
@@ -84,7 +100,7 @@ Intel Mac 将 RuntimeIdentifier 改为 `iossimulator-x64`。如果只想编译�
 
 不要把 `.p12`、`.mobileprovision`、App Store Connect API 密钥等签名文件提交到 Git。
 
-## 6. 本项目的 iOS 适配
+## 7. 本项目的 iOS 适配
 
 - 使用与 Android 相同的触摸棋盘、胜负规则和 AI。
 - 在 `MainPage.xaml` 中启用 iOS 安全区，避免内容贴近刘海、灵动岛或底部 Home 指示条。
@@ -92,7 +108,7 @@ Intel Mac 将 RuntimeIdentifier 改为 `iossimulator-x64`。如果只想编译�
 - 棋盘过小时页面可滚动，按钮和状态信息不会被强制压缩。
 - 应用没有联网功能，棋局和 AI 计算均在设备本地完成。
 
-## 7. 常见问题
+## 8. 常见问题
 
 ### 提示需要 Xcode 或 iOS SDK
 
@@ -100,7 +116,7 @@ Intel Mac 将 RuntimeIdentifier 改为 `iossimulator-x64`。如果只想编译�
 
 ### Windows 上无法单独构建 iOS
 
-这是 Apple 平台和签名工具链的限制。请配对 Mac、使用云 Mac，或直接在 macOS 上构建。
+这是 Apple 平台和签名工具链的限制。请配对 Mac、使用云 Mac、直接在 macOS 上构建，或使用第 5 节的 GitHub Actions 工作流进行云端编译。Actions 产物若未签名，仍不能直接安装到 iPhone。
 
 ### 真机签名失败
 

@@ -92,7 +92,7 @@ dotnet workload install maui
 dotnet build src/Gomoku.Maui/Gomoku.Maui.csproj -f net10.0-ios -c Debug
 ```
 
-iPhone 真机运行需要 Apple ID 签名；TestFlight 或 App Store 分发通常还需要付费 Apple Developer Program 账号。详细步骤请参阅 **[iOS / iPhone 运行与打包说明](docs/IOS.md)**。
+iPhone 真机运行需要 Apple ID 签名；TestFlight 或 App Store 分发通常还需要付费 Apple Developer Program 账号。没有付费账号时，可使用 `.github/workflows/ios-unsigned-ipa.yml` 在 GitHub 的 macOS runner 上手动构建**未签名 IPA**，用于验证编译或后续重签名，但不能直接安装到 iPhone。详细步骤请参阅 **[iOS / iPhone 运行与打包说明](docs/IOS.md)**。
 
 ## 项目结构
 
