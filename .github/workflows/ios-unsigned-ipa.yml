@@ -13,8 +13,9 @@ env:
 jobs:
   build:
     name: Build unsigned iOS device package
-    # Use the Intel runner to avoid the longer Apple Silicon runner queue.
-    runs-on: macos-15-intel
+    # The current .NET 10 iOS workload requires Xcode 27.3, which is provided
+    # by the Xcode 27 Apple Silicon runner image.
+    runs-on: xcode-27
     timeout-minutes: 60
 
     steps:
@@ -24,7 +25,7 @@ jobs:
       - name: Select latest stable Xcode
         uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1
         with:
-          xcode-version: latest-stable
+          xcode-version: '27.3'
 
       - name: Set up .NET 10 SDK
         uses: actions/setup-dotnet@v4
