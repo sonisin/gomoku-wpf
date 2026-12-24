@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <path d="M24 32H104M24 64H104M24 96H104M32 24V104M64 24V104M96 24V104"
+          stroke="#F3EFE7" stroke-width="3" opacity="0.55" />
+    <circle cx="48" cy="48" r="17" fill="#080808" stroke="#F3EFE7" stroke-width="2" />
+    <circle cx="80" cy="80" r="17" fill="#FFFCF6" stroke="#D8D0C3" stroke-width="2" />
+    <circle cx="80" cy="48" r="5" fill="#E53935" />
+</svg>

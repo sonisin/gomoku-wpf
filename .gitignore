@@ -18,6 +18,12 @@ packages/
 *.nupkg
 project.lock.json
 
+# Android signing keys and packages
+*.keystore
+*.jks
+*.apk
+*.aab
+
 # Test and profiling results
 TestResults/
 *.coverage

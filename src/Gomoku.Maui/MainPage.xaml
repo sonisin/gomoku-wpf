@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Gomoku.Maui.MainPage"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout x:Name="RootLayout"
+                             Padding="16,12,16,20"
+                             Spacing="12">
+
+            <!-- Heading -->
+            <Grid ColumnDefinitions="46,*"
+                  ColumnSpacing="12">
+                <Border WidthRequest="46"
+                        HeightRequest="46"
+                        BackgroundColor="#263238"
+                        StrokeShape="RoundRectangle 12">
+                    <Label Text="五"
+                           TextColor="#F7F2E8"
+                           FontSize="23"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="2">
+                    <Label Text="五子棋"
+                           TextColor="#2E2A25"
+                           FontSize="26"
+                           FontAttributes="Bold" />
+                    <Label Text="GOMOKU · 本地双人 / 人机对战"
+                           TextColor="#8A8175"
+                           FontSize="12" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Mode -->
+            <Border Style="{StaticResource CardStyle}"
+                    Padding="14,8">
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="12">
+                    <Label Text="对战模式"
+                           TextColor="#746C61"
+                           FontSize="14"
+                           VerticalOptions="Center" />
+                    <Picker x:Name="ModePicker"
+                            Grid.Column="1"
+                            Title="选择对战模式"
+                            TextColor="#2E2A25"
+                            FontSize="15"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            SelectedIndexChanged="OnModeChanged" />
+                    <ActivityIndicator x:Name="ThinkingIndicator"
+                                       Grid.Column="2"
+                                       WidthRequest="24"
+                                       HeightRequest="24"
+                                       Color="#263238"
+                                       IsVisible="False"
+                                       IsRunning="False"
+                                       VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Status and statistics -->
+            <Border Style="{StaticResource CardStyle}"
+                    Padding="16,12">
+                <Grid RowDefinitions="Auto,Auto"
+                      ColumnDefinitions="*,Auto"
+                      RowSpacing="8"
+                      ColumnSpacing="16">
+                    <Label x:Name="StatusLabel"
+                           Text="黑棋回合"
+                           TextColor="#2E2A25"
+                           FontSize="21"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center" />
+                    <Label Grid.Column="1"
+                           x:Name="MoveCountLabel"
+                           Text="0 手"
+                           TextColor="#4A4339"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center" />
+
+                    <Label Grid.Row="1"
+                           Text="最后一手"
+                           TextColor="#746C61"
+                           FontSize="13" />
+                    <Label Grid.Row="1"
+                           Grid.Column="1"
+                           x:Name="LastMoveLabel"
+                           Text="暂无"
+                           TextColor="#4A4339"
+                           FontSize="14"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Touch board -->
+            <Border x:Name="BoardCard"
+                    WidthRequest="340"
+                    HeightRequest="340"
+                    Padding="8"
+                    BackgroundColor="#E5D7C2"
+                    Stroke="#D4C2A8"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    HorizontalOptions="Center">
+                <GraphicsView x:Name="BoardView"
+                              BackgroundColor="Transparent"
+                              HorizontalOptions="Fill"
+                              VerticalOptions="Fill"
+                              SemanticProperties.Description="五子棋棋盘，点击交叉点落子">
+                    <GraphicsView.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBoardTapped" />
+                    </GraphicsView.GestureRecognizers>
+                </GraphicsView>
+            </Border>
+
+            <!-- Actions -->
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="12">
+                <Button x:Name="RestartButton"
+                        Text="重新开始"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Clicked="OnRestartClicked" />
+                <Button x:Name="UndoButton"
+                        Grid.Column="1"
+                        Text="悔棋"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Clicked="OnUndoClicked" />
+            </Grid>
+
+            <Label Text="黑棋先手；横、竖或斜线五连及以上获胜。人机模式你执黑，悔棋会撤销最近一轮。"
+                   TextColor="#81786C"
+                   FontSize="12"
+                   LineHeight="1.35"
+                   HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
