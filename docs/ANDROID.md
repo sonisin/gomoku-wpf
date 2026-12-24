@@ -1,29 +1,29 @@
 # Android 版运行与打包说明
 
-Android 端使用 **.NET MAUI**，只包含 Android 目标。原有 WPF 项目保持不变；`GomokuGame` 和 `HeuristicGomokuPlayer` 通过 csproj 链接直接编译进 Android 应用，没有复制两份规则代码。
+Android 与 iOS 共用同一个 **.NET MAUI** 项目。本文只说明 Android；iPhone 构建、签名和发布请参阅 [IOS.md](IOS.md)。原有 WPF 项目保持不变，`GomokuGame` 和 `HeuristicGomokuPlayer` 通过 csproj 链接直接编译进移动应用，没有复制规则代码。
 
 ## 1. 开发环境
 
 需要：
 
 - 支持 .NET 10 的 Visual Studio（安装“.NET Multi-platform App UI 开发”工作负载），或单独安装 .NET 10 SDK。
-- .NET MAUI Android 工作负载。
+- .NET MAUI 工作负载。项目采用 Android/iOS 多目标，还原时会同时检查两个平台工作负载，建议安装完整 `maui`。
 - Android SDK、Android SDK Platform-Tools 和 JDK；使用 Visual Studio 工作负载时会一并安装。
 - 一部开启“开发者选项”和“USB 调试”的 Android 手机，或 Android 模拟器。
 
 只使用命令行时，可在安装 .NET 10 SDK 后执行：
 
 ```powershell
-dotnet workload install maui-android
+dotnet workload install maui
 ```
 
 如果提示没有写入权限，请使用管理员终端，或者改用 Visual Studio Installer 安装工作负载。
 
-> 项目当前目标框架是 `net10.0-android`，请使用 .NET 10 SDK。降级到旧版 .NET 时，除了修改目标框架，还需要适配 `DisplayAlertAsync` 等新版 API。
+> 项目包含 `net10.0-android` 和 `net10.0-ios` 两个目标，Android 构建时请显式使用 `-f net10.0-android`，并使用 .NET 10 SDK。降级到旧版 .NET 时，除了修改目标框架，还需要适配 `DisplayAlertAsync` 等新版 API。
 
 ## 2. 用 Visual Studio 运行
 
-1. 用支持 .NET 10 的 Visual Studio 打开根目录的 `Gomoku.Android.sln`。
+1. 用支持 .NET 10 的 Visual Studio 打开根目录的 `Gomoku.Mobile.sln`。
 2. 将 `Gomoku.Maui` 设为启动项目。
 3. 在设备列表中选择已连接的 Android 手机或模拟器。
 4. 按 `F5` 调试运行，或按 `Ctrl+F5` 直接运行。
@@ -117,7 +117,7 @@ adb install -r "C:\path\to\Gomoku.Maui-Signed.apk"
 
 ```text
 src/Gomoku.Maui/
-├── Gomoku.Maui.csproj       # Android 目标、共享代码链接、应用信息
+├── Gomoku.Maui.csproj       # Android / iOS 目标、共享代码链接、应用信息
 ├── MauiProgram.cs           # MAUI 启动配置
 ├── App.xaml                 # 颜色、按钮和卡片样式
 ├── MainPage.xaml            # 手机布局
@@ -125,7 +125,9 @@ src/Gomoku.Maui/
 ├── Rendering/
 │   ├── BoardGeometry.cs     # 棋盘坐标与触摸命中计算
 │   └── BoardDrawable.cs     # 棋盘、棋子和胜利标记绘制
-├── Platforms/Android/       # Android Activity、Application、清单
+├── Platforms/
+│   ├── Android/             # Android Activity、Application、清单
+│   └── iOS/                 # iOS AppDelegate、Program、Info.plist
 └── Resources/               # 应用图标和启动画面
 ```
 
@@ -136,13 +138,13 @@ src/Gomoku/Models/
 src/Gomoku/AI/HeuristicGomokuPlayer.cs
 ```
 
-修改这些文件会同时影响 WPF 和 Android 版本。不要在 MAUI 项目中复制另一份游戏规则。
+修改这些文件会同时影响 WPF、Android 和 iOS 版本。不要在 MAUI 项目中复制另一份游戏规则。
 
 ## 7. 常见问题
 
 ### 提示缺少 Android 或 MAUI 工作负载
 
-安装“.NET Multi-platform App UI 开发”工作负载，或执行 `dotnet workload install maui-android`，然后重新打开终端。
+安装“.NET Multi-platform App UI 开发”工作负载，或执行 `dotnet workload install maui`，然后重新打开终端。
 
 ### 找不到 Android SDK 或 JDK
 

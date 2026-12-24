@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0-android</TargetFramework>
+    <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <RootNamespace>Gomoku.Maui</RootNamespace>
     <AssemblyName>Gomoku.Maui</AssemblyName>
@@ -15,6 +15,7 @@
     <ApplicationId>com.gomoku.mobile</ApplicationId>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,7 +24,7 @@
 
   <ItemGroup>
     <!-- The game rules and AI remain in the original WPF project and are
-         compiled into the Android app without copying or modifying them. -->
+         compiled into both mobile apps without copying or modifying them. -->
     <Compile Include="..\Gomoku\Models\*.cs" Link="Models\%(Filename)%(Extension)" />
     <Compile Include="..\Gomoku\AI\HeuristicGomokuPlayer.cs" Link="AI\HeuristicGomokuPlayer.cs" />
   </ItemGroup>

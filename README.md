@@ -1,9 +1,10 @@
 # 五子棋 Gomoku
 
-基于 **C#** 的五子棋游戏，包含两个界面版本：
+基于 **C# / .NET** 的五子棋游戏，包含三个界面版本：
 
-- **Windows WPF 版**：.NET Framework 4.8，可使用 Visual Studio 2019 打开 `src/Gomoku/Gomoku.csproj` 调试。
-- **Android MAUI 版**：.NET 10 / .NET MAUI，复用同一套游戏规则和 AI，提供触摸棋盘与手机布局。
+- **Windows WPF 版**：.NET Framework 4.8，可使用 Visual Studio 2019 打开 `Gomoku.sln` 调试。
+- **Android MAUI 版**：.NET 10 / .NET MAUI，针对 Android 手机触摸操作。
+- **iPhone / iPad MAUI 版**：.NET 10 / .NET MAUI，复用同一移动版界面，支持 iOS 15 及以上。
 
 ## 功能
 
@@ -18,7 +19,7 @@
 - 支持一键重新开始。
 - 显示总手数和最后一手坐标（列 A–O，行 1–15）。
 
-WPF 版还支持鼠标悬停预览、键盘焦点与屏幕阅读器名称；Android 版针对触摸操作和小屏幕重新绘制棋盘，并支持上下滚动。
+WPF 版还支持鼠标悬停预览、键盘焦点与屏幕阅读器名称；Android 和 iOS 版针对触摸操作和小屏幕重新绘制棋盘，并支持上下滚动。
 
 ## Windows WPF 开发环境
 
@@ -32,7 +33,7 @@ WPF 版还支持鼠标悬停预览、键盘焦点与屏幕阅读器名称；Andr
 
 打开根目录的 `Gomoku.sln`，选择 `Debug` 或 `Release`，按 `F5` 调试运行。
 
-> `Gomoku.sln` 只包含 WPF 项目，可继续使用 Visual Studio 2019。Android 项目使用独立的 `Gomoku.Android.sln`，不会影响原来的 WPF 解决方案。
+> `Gomoku.sln` 只包含 WPF 项目，可继续使用 Visual Studio 2019。移动项目使用独立的 `Gomoku.Mobile.sln`，不会影响原来的 WPF 解决方案。
 
 可执行文件输出位置：
 
@@ -49,21 +50,28 @@ src/Gomoku/bin/Release/Gomoku.exe
 "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" src\Gomoku\Gomoku.csproj /restore /p:Configuration=Release /p:Platform="Any CPU" /m
 ```
 
-## Android MAUI 版
+## Android / iOS MAUI 移动版
 
-Android 项目位于 `src/Gomoku.Maui/`，当前目标框架为 `net10.0-android`。它通过 csproj 链接直接复用 WPF 项目中的 `Models` 和 `AI`，不需要复制游戏逻辑。
+移动项目位于 `src/Gomoku.Maui/`，目标框架为：
 
-快速开始：
+```text
+net10.0-android
+net10.0-ios
+```
+
+它通过 csproj 链接直接复用 WPF 项目中的 `Models` 和 `AI`，不需要复制游戏逻辑。
+
+### Android 快速开始
 
 1. 安装支持 .NET 10 的 Visual Studio，并勾选“.NET Multi-platform App UI 开发”；或安装 .NET 10 SDK 后运行：
 
    ```powershell
-   dotnet workload install maui-android
+   dotnet workload install maui
    ```
 
-2. 用支持 .NET 10 的 Visual Studio 打开 `Gomoku.Android.sln`，将 `Gomoku.Maui` 设为启动项目。
+2. 用支持 .NET 10 的开发环境打开 `Gomoku.Mobile.sln`，将 `Gomoku.Maui` 设为启动项目。
 3. 连接开启 USB 调试的 Android 手机，或启动模拟器。
-4. 按 `F5` 运行。
+4. 选择 `net10.0-android` 目标并运行。
 
 命令行构建：
 
@@ -73,40 +81,52 @@ dotnet build src/Gomoku.Maui/Gomoku.Maui.csproj -f net10.0-android -c Debug
 
 生成签名 Release APK、安装到手机以及常见问题，请参阅 **[Android 运行与打包说明](docs/ANDROID.md)**。
 
+### iPhone 快速开始
+
+iOS 编译、模拟器运行和真机签名需要 **Mac + Xcode**。Windows 可以继续修改代码，但 VS2019 不支持 .NET MAUI，也不能单独完成 iOS 构建。
+
+在 Mac 上安装 .NET 10 SDK、匹配版本的 Xcode 和 MAUI iOS 工作负载后：
+
+```bash
+dotnet workload install maui
+dotnet build src/Gomoku.Maui/Gomoku.Maui.csproj -f net10.0-ios -c Debug
+```
+
+iPhone 真机运行需要 Apple ID 签名；TestFlight 或 App Store 分发通常还需要付费 Apple Developer Program 账号。详细步骤请参阅 **[iOS / iPhone 运行与打包说明](docs/IOS.md)**。
+
 ## 项目结构
 
 ```text
 Gomoku.sln                  # WPF 解决方案，可用 VS2019 打开
-Gomoku.Android.sln          # Android MAUI 解决方案
+Gomoku.Mobile.sln           # Android / iOS MAUI 解决方案
 docs/
-└── ANDROID.md               Android 运行、签名和安装说明
+├── ANDROID.md              # Android 运行、签名和安装说明
+└── IOS.md                  # iOS 模拟器、真机、签名和发布说明
 src/
-├── Gomoku/                  Windows WPF 版
+├── Gomoku/                  # Windows WPF 版
 │   ├── App.xaml / App.xaml.cs
 │   ├── MainWindow.xaml / MainWindow.xaml.cs
 │   ├── AI/
-│   │   └── HeuristicGomokuPlayer.cs  候选点攻防评分电脑棋手
+│   │   └── HeuristicGomokuPlayer.cs  # 候选点攻防评分电脑棋手
 │   ├── Models/
-│   │   ├── Stone.cs            棋子类型
-│   │   ├── GameMode.cs         双人 / 人机模式
-│   │   ├── GameStatus.cs       对局状态
-│   │   ├── BoardPosition.cs    棋盘坐标
-│   │   └── GomokuGame.cs       棋盘、回合、胜负、悔棋等核心规则
+│   │   ├── Stone.cs
+│   │   ├── GameMode.cs
+│   │   ├── GameStatus.cs
+│   │   ├── BoardPosition.cs
+│   │   └── GomokuGame.cs
 │   └── ViewModels/
-│       ├── ViewModelBase.cs
-│       ├── RelayCommand.cs
-│       ├── CellViewModel.cs
-│       └── MainViewModel.cs
-└── Gomoku.Maui/             Android MAUI 版
+└── Gomoku.Maui/             # Android / iOS MAUI 版
     ├── MainPage.xaml / MainPage.xaml.cs
     ├── Rendering/
-    │   ├── BoardGeometry.cs     棋盘坐标与触摸命中
-    │   └── BoardDrawable.cs     棋盘和棋子绘制
-    ├── Platforms/Android/
+    │   ├── BoardGeometry.cs # 棋盘坐标与触摸命中
+    │   └── BoardDrawable.cs # 棋盘和棋子绘制
+    ├── Platforms/
+    │   ├── Android/
+    │   └── iOS/
     └── Resources/
 ```
 
-`GomokuGame` 与 `HeuristicGomokuPlayer` 均不依赖 WPF，由两个界面项目共同编译使用。修改这些共享文件会同时影响 Windows 和 Android 版本。
+`GomokuGame` 与 `HeuristicGomokuPlayer` 均不依赖 WPF，由 Windows、Android 和 iOS 版本共同编译使用。修改这些共享文件会同时影响三个平台。
 
 ## 当前规则说明
 

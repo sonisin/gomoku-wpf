@@ -24,6 +24,13 @@ project.lock.json
 *.apk
 *.aab
 
+# iOS signing files and packages
+*.ipa
+*.mobileprovision
+*.p12
+*.p8
+*.dSYM/
+
 # Test and profiling results
 TestResults/
 *.coverage
@@ -37,3 +44,4 @@ _ReSharper*/
 # OS files
 Thumbs.db
 Desktop.ini
+.DS_Store
