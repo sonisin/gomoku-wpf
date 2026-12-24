@@ -13,12 +13,18 @@ env:
 jobs:
   build:
     name: Build unsigned iOS device package
-    runs-on: macos-latest
+    # Use the Intel runner to avoid the longer Apple Silicon runner queue.
+    runs-on: macos-15-intel
     timeout-minutes: 60
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Select latest stable Xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1
+        with:
+          xcode-version: latest-stable
 
       - name: Set up .NET 10 SDK
         uses: actions/setup-dotnet@v4
